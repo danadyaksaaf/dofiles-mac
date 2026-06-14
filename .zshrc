@@ -1,3 +1,5 @@
+#ACTUAL ZSHRC
+
 pfetch
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
@@ -122,6 +124,113 @@ export PATH=$PATH:$ANDROID_HOME/tools/bin
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
+## DIRECTORY JUMPS ALIASES ##
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
+alias .....='cd ../../../..'
+
+alias ~='cd ~'
+alias -- -='cd -'                    # go back to previous dir
+
+cdl() { cd "$@" && ls -la; }        # cd then auto-list
+
+# Common paths
+alias dev='cd ~/Documents/DEV'
+alias flutproj='cd ~/Documents/Flutter\ Projects'
+alias desk='cd ~/Desktop'
+alias dl='cd ~/Downloads'
+alias docs='cd ~/Documents'
+
+# Directory Listing
+alias ls='lsd --color=auto'
+alias ll='lsd -lh' 
+alias la='lsd -lAh'                   # long list, including hidden files
+alias lt='lsd -lht'                   # sort by modified time (newest first)
+alias lz='lsd -lhS'                   # sort by file size
+alias lsdir='lsd -d */'                 # list directories only
+alias tree='tree -C'                 # colorized tree
+
+#File Operations
+alias cp='cp -iv'                    # interactive + verbose
+alias mv='mv -iv'                    # interactive + verbose
+alias rm='rm -iv'                    # interactive + verbose (prevents accidents!)
+alias mkdir='mkdir -pv'              # create parent dirs + verbose
+
+alias md='mkdir -pv'
+alias rd='rmdir'
+alias cpv='rsync -ah --progress'     # copy with progress bar
+
+#Find files
+alias ff='find . -type f -name'      # usage: ff "*.dart"
+alias fd='find . -type d -name'      # usage: fd "widgets"
+alias grep='grep --color=auto'
+alias grepr='grep -r --color=auto'   # recursive grep
+alias bigfiles='du -ah . | sort -rh | head -10'
+
+#Disk Usage
+alias df='df -h'                     # disk free, human-readable
+alias du='du -h'                     # disk usage, human-readable
+alias dus='du -sh *'                 # size of each item in current dir
+alias dudir='du -sh */ | sort -rh'   # sorted folder sizes
+
+# Extract anything — usage: extract file.tar.gz
+extract() {
+  if [ -f "$1" ]; then
+    case "$1" in
+      *.tar.bz2)   tar xjf "$1"     ;;
+      *.tar.gz)    tar xzf "$1"     ;;
+      *.tar.xz)    tar xJf "$1"     ;;
+      *.bz2)       bunzip2 "$1"     ;;
+      *.gz)        gunzip "$1"      ;;
+      *.tar)       tar xf "$1"      ;;
+      *.tbz2)      tar xjf "$1"     ;;
+      *.tgz)       tar xzf "$1"     ;;
+      *.zip)       unzip "$1"       ;;
+      *.Z)         uncompress "$1"  ;;
+      *.7z)        7z x "$1"        ;;
+      *)           echo "❌ '$1' cannot be extracted via extract()" ;;
+    esac
+  else
+    echo "❌ '$1' is not a valid file"
+  fi
+}
+
+alias mktar='tar -czvf'              # usage: mktar archive.tar.gz folder/
+alias mkzip='zip -r'                 # usage: mkzip archive.zip folder/
+
+#Useful Utilities
+alias myip='curl -s ifconfig.me && echo'
+alias localip="ipconfig getifaddr en0"
+alias ports='lsof -i -P -n | grep LISTEN'
+
+alias cl='clear'
+alias cls='clear && ls'
+alias please='sudo !!'               # repeat last command as sudo
+alias path='echo $PATH | tr ":" "\n"'
+
+# macOS: toggle hidden files in Finder
+alias showfiles='defaults write com.apple.finder AppleShowAllFiles YES && killall Finder'
+alias hidefiles='defaults write com.apple.finder AppleShowAllFiles NO && killall Finder'
+
+# Make dir and cd into it immediately
+mkcd() { mkdir -p "$1" && cd "$1"; }
+
+# Backup a file with timestamp — usage: bak myfile.dart
+bak() { cp "$1" "${1}.bak.$(date +%Y%m%d_%H%M%S)"; echo "✅ Backed up: ${1}"; }
+
+# Quick note — usage: note remember to update pubspec
+note() {
+  local notes_dir=~/notes
+  mkdir -p "$notes_dir"
+  echo "$(date '+%Y-%m-%d %H:%M') — $*" >> "$notes_dir/notes.txt"
+  echo "📝 Note saved."
+}
+alias notes='cat ~/notes/notes.txt'
+
+# Countdown timer — usage: timer 30
+timer() { sleep "$1" && echo "⏰ Time's up!"; }
+
 ## ZSH ROOT ALIASES ##
 
 alias zsh-clear-history="rm $HOME/.zsh_history"
@@ -167,124 +276,6 @@ alias ls-disk="df -h"
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-export PATH="$PATH":"$HOME/.pub-cache/bin"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
-
-# Added by Antigravity
-export PATH="/Users/danadyaksa/.antigravity/antigravity/bin:$PATH"
 
 # Added by Antigravity IDE
 export PATH="/Users/danadyaksa/.antigravity-ide/antigravity-ide/bin:$PATH"
